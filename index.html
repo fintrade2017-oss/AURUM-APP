@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AurumAX - Criptomoneda Basada en Oro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+        
+        .poster-container {
+            width: 720px;
+            min-height: 960px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 40px;
+        }
+        
+        .bg-accent {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0) 70%);
+            z-index: 0;
+        }
+        
+        .bg-accent-1 {
+            width: 500px;
+            height: 500px;
+            top: -150px;
+            right: -150px;
+        }
+        
+        .bg-accent-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            left: -100px;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4af37 0%, #f9f295 50%, #d4af37 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 48px;
+            color: #0a0a0a;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.3;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #d4af37 0%, #f9f295 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #c0c0c0;
+            margin-bottom: 5px;
+        }
+        
+        .features-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #d4af37;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.3) 100%);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        
+        .feature-icon {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .feature-icon i {
+            color: #d4af37;
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .feature-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .feature-desc {
+            font-size: 14px;
+            color: #c0c0c0;
+            margin-bottom: 10px;
+        }
+        
+        .feature-desc-en {
+            font-size: 14px;
+            color: #a0a0a0;
+            font-style: italic;
+        }
+        
+        .app-preview {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .app-mockup {
+            width: 280px;
+            height: 500px;
+            background: #1a1a1a;
+            border-radius: 30px;
+            border: 2px solid #333;
+            padding: 10px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+        
+        .app-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .app-header {
+            background: linear-gradient(90deg, #d4af37 0%, #f9f295 100%);
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .app-title {
+            font-weight: 600;
+            color: #0a0a0a;
+        }
+        
+        .app-balance {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 5px;
+        }
+        
+        .balance-label {
+            font-size: 14px;
+            color: #c0c0c0;
+        }
+        
+        .app-menu {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            border-top: 1px solid #333;
+        }
+        
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #c0c0c0;
+        }
+        
+        .menu-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #d4af37;
+        }
+        
+        .menu-text {
+            font-size: 12px;
+        }
+        
+        .language-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .toggle-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 5px;
+            display: flex;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .toggle-option {
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-active {
+            background: linear-gradient(90deg, #d4af37 0%, #f9f295 100%);
+            color: #0a0a0a;
+        }
+        
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .copyright {
+            font-size: 14px;
+            color: #808080;
+        }
+        
+        .crypto-tracker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .crypto-tracker-logo {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #d4af37 0%, #f9f295 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+        }
+        
+        .crypto-tracker-text {
+            font-weight: 600;
+            color: #d4af37;
+        }
+        
+        .gold-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #d4af37;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(10px) translateX(-10px);
+            }
+            75% {
+                transform: translateY(-10px) translateX(5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster-container">
+        <div class="bg-accent bg-accent-1"></div>
+        <div class="bg-accent bg-accent-2"></div>
+        
+        <div class="gold-particles">
+            <div class="particle" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="top: 40%; left: 30%; animation-delay: 1s;"></div>
+            <div class="particle" style="top: 60%; left: 20%; animation-delay: 2s;"></div>
+            <div class="particle" style="top: 80%; left: 40%; animation-delay: 3s;"></div>
+            <div class="particle" style="top: 30%; left: 60%; animation-delay: 4s;"></div>
+            <div class="particle" style="top: 50%; left: 80%; animation-delay: 5s;"></div>
+            <div class="particle" style="top: 70%; left: 70%; animation-delay: 6s;"></div>
+            <div class="particle" style="top: 90%; left: 90%; animation-delay: 7s;"></div>
+        </div>
+        
+        <div class="content">
+            <div class="header">
+                <div class="logo-container">
+                    <div class="logo">AX</div>
+                </div>
+                <h1>AurumAX</h1>
+                <p class="subtitle">Criptomoneda Basada en Oro / Gold-Based Cryptocurrency</p>
+            </div>
+            
+            <div class="features-section">
+                <h2 class="section-title">Características Principales / Key Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">account_balance</i>
+                            <h3 class="feature-title">Respaldo en Oro</h3>
+                        </div>
+                        <p class="feature-desc">Cada token está respaldado por oro físico almacenado de forma segura.</p>
+                        <p class="feature-desc-en">Each token is backed by physical gold stored securely.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">security</i>
+                            <h3 class="feature-title">Seguridad Máxima</h3>
+                        </div>
+                        <p class="feature-desc">Tecnología blockchain avanzada con múltiples capas de seguridad.</p>
+                        <p class="feature-desc-en">Advanced blockchain technology with multiple security layers.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">language</i>
+                            <h3 class="feature-title">Interfaz Bilingüe</h3>
+                        </div>
+                        <p class="feature-desc">Cambia fácilmente entre español e inglés con un solo toque.</p>
+                        <p class="feature-desc-en">Easily switch between Spanish and English with one tap.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="material-icons">trending_up</i>
+                            <h3 class="feature-title">Inversión Estable</h3>
+                        </div>
+                        <p class="feature-desc">Protección contra la volatilidad del mercado mediante el respaldo en oro.</p>
+                        <p class="feature-desc-en">Protection against market volatility through gold backing.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="app-preview">
+                <div class="app-mockup">
+                    <div class="app-screen">
+                        <div class="app-header">
+                            <div class="app-title">AurumAX</div>
+                            <i class="material-icons" style="color: #0a0a0a;">notifications</i>
+                        </div>
+                        <div class="app-balance">
+                            <div class="balance-amount">2,450.75 AX</div>
+                            <div class="balance-label">Balance Actual / Current Balance</div>
+                        </div>
+                        <div class="app-menu">
+                            <div class="menu-item">
+                                <i class="material-icons">send</i>
+                                <div class="menu-text">Enviar</div>
+                            </div>
+                            <div class="menu-item">
+                                <i class="material-icons">account_balance_wallet</i>
+                                <div class="menu-text">Recibir</div>
+                            </div>
+                            <div class="menu-item">
+                                <i class="material-icons">swap_horiz</i>
+                                <div class="menu-text">Cambiar</div>
+                            </div>
+                            <div class="menu-item">
+                                <i class="material-icons">history</i>
+                                <div class="menu-text">Historial</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="language-toggle">
+                <div class="toggle-container">
+                    <div class="toggle-option toggle-active">Español</div>
+                    <div class="toggle-option">English</div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <div class="copyright">© 2025 CryptoTracker. Todos los derechos reservados.</div>
+                <div class="crypto-tracker">
+                    <div class="crypto-tracker-logo">
+                        <i class="material-icons" style="color: #0a0a0a; font-size: 18px;">currency_bitcoin</i>
+                    </div>
+                    <div class="crypto-tracker-text">CRYPTOTRACKER</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
